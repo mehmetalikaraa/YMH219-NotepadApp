@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 
 namespace NotepadApp;
@@ -33,6 +34,12 @@ internal sealed class NotDosyasi(string yol)
         }
 
         return (notlar, true);
+    }
+
+    public static void DisaAktar(string hedef, string baslik, string icerik)
+    {
+        File.WriteAllText(hedef, baslik + Environment.NewLine + Environment.NewLine +
+            icerik.ReplaceLineEndings(Environment.NewLine), Encoding.UTF8);
     }
 
     public void Kaydet(List<Not> notlar)
